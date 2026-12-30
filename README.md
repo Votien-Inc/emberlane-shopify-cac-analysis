@@ -34,11 +34,11 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 ## 3. Approach
 
-*Planned; updated as each notebook is finished.*
+*Notebook 1 is done; the rest are planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
-| `01_clean_and_model` | Clean the Shopify exports, merge duplicate customers, and give each new customer an acquisition channel from their first order's tracking data | Foundation |
+| [`01_clean_and_model`](notebooks/01_clean_and_model.ipynb) | Clean the Shopify exports, merge duplicate customers, and give every order a channel from its tracking data (UTM tags, then ad click IDs, then the referring site); each new customer takes the channel of their first order | Foundation |
 | `02_marketing_spend` | Clean the ad platform reports and the finance sheet into one table of monthly spend by channel and campaign type | Foundation |
 | `03_acquisition_and_cac` | Acquisition mix, blended CAC, paid CAC by channel and campaign type, fully-loaded CAC | Q13, Q14, Q15, Q17 |
 | `04_platform_vs_shopify` | Platform-reported conversions vs the new customers Shopify actually records | Q16 |
@@ -82,6 +82,7 @@ emberlane-shopify-cac-analysis/
 │   ├── raw/            # 13 source exports (Shopify, ad platforms, GA4, 3PLs, FX, finance)
 │   └── processed/      # Cleaned tables (created by the notebooks, not committed)
 ├── notebooks/
+│   └── 01_clean_and_model.ipynb
 ├── docs/
 │   ├── business_questions.md
 │   └── data_dictionary.md
