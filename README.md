@@ -34,7 +34,7 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 ## 3. Approach
 
-*Notebooks 1–5 are done; notebook 6 is planned.*
+*All six notebooks are done.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
@@ -43,7 +43,7 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 | [`03_acquisition_and_cac`](notebooks/03_acquisition_and_cac.ipynb) | Acquisition mix, blended CAC, paid CAC by channel and campaign type, fully-loaded CAC | Q13, Q14, Q15, Q17 |
 | [`04_platform_vs_shopify`](notebooks/04_platform_vs_shopify.ipynb) | Platform-reported conversions vs the new customers Shopify actually records | Q16 |
 | [`05_spend_vs_cac`](notebooks/05_spend_vs_cac.ipynb) | Whether CAC rises in months with higher spend | Q18 |
-| `06_influencers_and_popups` | Cost per customer for each creator and pop-up event | Q19 |
+| [`06_influencers_and_popups`](notebooks/06_influencers_and_popups.ipynb) | Cost per customer for each creator and pop-up event | Q19 |
 
 ---
 
@@ -86,7 +86,8 @@ emberlane-shopify-cac-analysis/
 │   ├── 02_marketing_spend.ipynb
 │   ├── 03_acquisition_and_cac.ipynb
 │   ├── 04_platform_vs_shopify.ipynb
-│   └── 05_spend_vs_cac.ipynb
+│   ├── 05_spend_vs_cac.ipynb
+│   └── 06_influencers_and_popups.ipynb
 ├── docs/
 │   ├── business_questions.md
 │   └── data_dictionary.md

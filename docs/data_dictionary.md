@@ -138,7 +138,7 @@ Columns: `Day`, `Campaign`, `Campaign type` (Search, Shopping, Performance Max),
 
 # Processed tables
 
-Created in `data/processed/` by notebooks 1–5 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
+Created in `data/processed/` by notebooks 1–6 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
 
 ## fact_orders: one row per order
 
@@ -233,6 +233,11 @@ Every marketing cost: the three ad platforms plus the finance sheet.
 ## spend_elasticity (notebook 5)
 
 One row per platform (Google, Meta, TikTok) and regression specification (no controls, year fixed, calendar month fixed, both): the spend elasticity of monthly new customers, its standard error, and the implied change in CAC if spend doubles.
+
+## influencer_cac, popup_cac (notebook 6)
+
+* `influencer_cac`: one row per creator with posts paid for, total fees, first post month, new customers by tagged link (last click) and by link or discount code, and CAC on each basis.
+* `popup_cac`: one row per pop-up booth (event and date) with the fee, new customers whose first order was rung up there on the day or the next, their first-order net sales, CAC, and first-order sales per fee dollar.
 
 ## cleaning_log, cleaning_log_spend
 
