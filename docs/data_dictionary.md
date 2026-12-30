@@ -138,7 +138,7 @@ Columns: `Day`, `Campaign`, `Campaign type` (Search, Shopping, Performance Max),
 
 # Processed tables
 
-Created by `notebooks/01_clean_and_model.ipynb` in `data/processed/` (not committed; run the notebook to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
+Created in `data/processed/` by notebooks 1 and 2 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
 
 ## fact_orders: one row per order
 
@@ -183,6 +183,47 @@ Every person with at least one valid order, described by that first order.
 | accepts_email, accepts_sms | True if any of the person's accounts accepts marketing. |
 | is_guest_only | True if the person never had an account. |
 
-## cleaning_log
+## spend_daily: one row per ad platform, campaign and day (notebook 2)
 
-`table`, `step`, `rows_affected`: one row per cleaning step in notebook 1.
+Google Ads, Meta Ads and TikTok Ads. Pinterest has no daily export and appears only in `spend_monthly`.
+
+| Column | Description |
+|---|---|
+| date, month | Day and `YYYY-MM` month. |
+| channel | Google Ads, Meta Ads, TikTok Ads (same names as `fact_orders.channel`). |
+| campaign_key | Campaign name in the format of `fact_orders.utm_campaign`. Meta's relaunched `PROS_ADV+_Shopping_v2` maps to `pros_advantage+_shopping`, the tag its ads kept. |
+| campaign_type | Same values as `fact_orders.campaign_type`. |
+| spend_usd, impressions, clicks | As reported by the platform. |
+| platform_conversions, platform_conversion_value_usd | Purchases the platform credits to itself, by its own attribution rules (Google: data-driven, fractional; Meta: 7-day click and 1-day view). New and returning customers alike. |
+
+## spend_monthly: one row per month, channel, campaign type and cost type (notebook 2)
+
+Every marketing cost: the three ad platforms plus the finance sheet.
+
+| Column | Description |
+|---|---|
+| month | `YYYY-MM`. |
+| channel | Ad platforms and partner channels use the `fact_orders.channel` names. Support costs use Creative production, SEO agency, Email & SMS platform. |
+| channel_group | Paid ads, Partners, Support. |
+| cost_type | Media (ad spend), Partner fees (influencers, affiliates, pop-up booths), Support costs (creative, SEO, email and SMS platform). |
+| campaign_type | As in `spend_daily`; Prospecting for Pinterest; blank for other costs. |
+| source | Google report, Meta report, TikTok report or Finance sheet. |
+| spend_usd | Cost in USD. Can be negative where a credit note exceeds the month's fees. |
+| impressions, clicks, platform_conversions, platform_conversion_value_usd | Summed from `spend_daily`; blank for finance-sheet costs. |
+
+## partner_costs: one row per influencer fee, credit note or pop-up booth fee (notebook 2)
+
+| Column | Description |
+|---|---|
+| month | Invoice month, `YYYY-MM`. |
+| partner_type | Influencer or Pop-up event. |
+| partner | Creator handle (without `@`) or event name. |
+| creator_utm | Creator handle in UTM format (dots replaced by underscores). |
+| influencer_code | The creator's discount code, matching `fact_orders.influencer_code`. |
+| event_date | Date of the pop-up event. |
+| description | Invoice line from the finance sheet. |
+| spend_usd | Fee in USD; a credit note is negative. |
+
+## cleaning_log, cleaning_log_spend
+
+`table`, `step`, `rows_affected`: one row per cleaning step in notebook 1 and notebook 2 respectively.
