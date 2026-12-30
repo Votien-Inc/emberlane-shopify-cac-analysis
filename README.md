@@ -34,13 +34,13 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 ## 3. Approach
 
-*Notebooks 1 and 2 are done; the rest are planned.*
+*Notebooks 1–3 are done; the rest are planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
 | [`01_clean_and_model`](notebooks/01_clean_and_model.ipynb) | Clean the Shopify exports, merge duplicate customers, and give every order a channel from its tracking data (UTM tags, then ad click IDs, then the referring site); each new customer takes the channel of their first order | Foundation |
 | [`02_marketing_spend`](notebooks/02_marketing_spend.ipynb) | Clean the Google, Meta and TikTok reports and the finance sheet into one table of monthly spend by channel, campaign type and cost type (media, partner fees, support costs), checked against Google's own report totals | Foundation |
-| `03_acquisition_and_cac` | Acquisition mix, blended CAC, paid CAC by channel and campaign type, fully-loaded CAC | Q13, Q14, Q15, Q17 |
+| [`03_acquisition_and_cac`](notebooks/03_acquisition_and_cac.ipynb) | Acquisition mix, blended CAC, paid CAC by channel and campaign type, fully-loaded CAC | Q13, Q14, Q15, Q17 |
 | `04_platform_vs_shopify` | Platform-reported conversions vs the new customers Shopify actually records | Q16 |
 | `05_spend_vs_cac` | Whether CAC rises in months with higher spend | Q18 |
 | `06_influencers_and_popups` | Cost per customer for each creator and pop-up event | Q19 |
@@ -83,7 +83,8 @@ emberlane-shopify-cac-analysis/
 │   └── processed/      # Cleaned tables (created by the notebooks, not committed)
 ├── notebooks/
 │   ├── 01_clean_and_model.ipynb
-│   └── 02_marketing_spend.ipynb
+│   ├── 02_marketing_spend.ipynb
+│   └── 03_acquisition_and_cac.ipynb
 ├── docs/
 │   ├── business_questions.md
 │   └── data_dictionary.md

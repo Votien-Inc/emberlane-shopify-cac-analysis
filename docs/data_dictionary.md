@@ -138,7 +138,7 @@ Columns: `Day`, `Campaign`, `Campaign type` (Search, Shopping, Performance Max),
 
 # Processed tables
 
-Created in `data/processed/` by notebooks 1 and 2 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
+Created in `data/processed/` by notebooks 1–3 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
 
 ## fact_orders: one row per order
 
@@ -223,6 +223,12 @@ Every marketing cost: the three ad platforms plus the finance sheet.
 | event_date | Date of the pop-up event. |
 | description | Invoice line from the finance sheet. |
 | spend_usd | Fee in USD; a credit note is negative. |
+
+## cac_monthly, cac_by_campaign_type, cac_by_campaign_type_monthly (notebook 3)
+
+* `cac_monthly`: one row per month with new customers (all, and from paid ads), spend by cost type, creative spend, total spend, blended CAC and its 3-month rolling version.
+* `cac_by_campaign_type`: one row per paid channel and campaign type, with all-time media spend, new customers (untagged Google customers shared out pro rata within each month), paid CAC, and paid CAC before that allocation.
+* `cac_by_campaign_type_monthly`: the same spend and new customers by month, before dividing.
 
 ## cleaning_log, cleaning_log_spend
 
