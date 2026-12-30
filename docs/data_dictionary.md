@@ -138,7 +138,7 @@ Columns: `Day`, `Campaign`, `Campaign type` (Search, Shopping, Performance Max),
 
 # Processed tables
 
-Created in `data/processed/` by notebooks 1–3 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
+Created in `data/processed/` by notebooks 1–5 (not committed; run the notebooks in order to rebuild them). Money is USD excluding sales tax/VAT; timestamps are store-local.
 
 ## fact_orders: one row per order
 
@@ -229,6 +229,10 @@ Every marketing cost: the three ad platforms plus the finance sheet.
 * `cac_monthly`: one row per month with new customers (all, and from paid ads), spend by cost type, creative spend, total spend, blended CAC and its 3-month rolling version.
 * `cac_by_campaign_type`: one row per paid channel and campaign type, with all-time media spend, new customers (untagged Google customers shared out pro rata within each month), paid CAC, and paid CAC before that allocation.
 * `cac_by_campaign_type_monthly`: the same spend and new customers by month, before dividing.
+
+## spend_elasticity (notebook 5)
+
+One row per platform (Google, Meta, TikTok) and regression specification (no controls, year fixed, calendar month fixed, both): the spend elasticity of monthly new customers, its standard error, and the implied change in CAC if spend doubles.
 
 ## cleaning_log, cleaning_log_spend
 

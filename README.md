@@ -34,7 +34,7 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 ## 3. Approach
 
-*Notebooks 1–4 are done; the rest are planned.*
+*Notebooks 1–5 are done; notebook 6 is planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
@@ -42,7 +42,7 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 | [`02_marketing_spend`](notebooks/02_marketing_spend.ipynb) | Clean the Google, Meta and TikTok reports and the finance sheet into one table of monthly spend by channel, campaign type and cost type (media, partner fees, support costs), checked against Google's own report totals | Foundation |
 | [`03_acquisition_and_cac`](notebooks/03_acquisition_and_cac.ipynb) | Acquisition mix, blended CAC, paid CAC by channel and campaign type, fully-loaded CAC | Q13, Q14, Q15, Q17 |
 | [`04_platform_vs_shopify`](notebooks/04_platform_vs_shopify.ipynb) | Platform-reported conversions vs the new customers Shopify actually records | Q16 |
-| `05_spend_vs_cac` | Whether CAC rises in months with higher spend | Q18 |
+| [`05_spend_vs_cac`](notebooks/05_spend_vs_cac.ipynb) | Whether CAC rises in months with higher spend | Q18 |
 | `06_influencers_and_popups` | Cost per customer for each creator and pop-up event | Q19 |
 
 ---
@@ -85,7 +85,8 @@ emberlane-shopify-cac-analysis/
 │   ├── 01_clean_and_model.ipynb
 │   ├── 02_marketing_spend.ipynb
 │   ├── 03_acquisition_and_cac.ipynb
-│   └── 04_platform_vs_shopify.ipynb
+│   ├── 04_platform_vs_shopify.ipynb
+│   └── 05_spend_vs_cac.ipynb
 ├── docs/
 │   ├── business_questions.md
 │   └── data_dictionary.md
